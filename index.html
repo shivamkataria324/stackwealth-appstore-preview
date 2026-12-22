@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stack Wealth – App Store preview</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root{
+    --bg:#000; --card:#1c1c1e; --line:#2c2c2e; --text:#f5f5f7; --muted:#8e8e93; --blue:#0a84ff;
+    --gold:#FFD191;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text)}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 80px}
+
+  .topbar{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.75);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line)}
+  .topbar .in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px;font-size:15px}
+  .topbar .back{color:var(--blue)}
+  .topbar .mini{display:flex;align-items:center;gap:8px;margin-left:auto;opacity:0;transition:opacity .2s}
+  .topbar.show .mini{opacity:1}
+  .topbar .mini img{width:28px;height:28px;border-radius:7px}
+
+  header.app{display:flex;gap:18px;padding:24px 0 20px;align-items:flex-start}
+  .icon{width:118px;height:118px;border-radius:26px;flex:none;box-shadow:0 0 0 .5px rgba(255,255,255,.12)}
+  .meta h1{font-size:24px;font-weight:700;letter-spacing:-.02em}
+  .meta .sub{color:var(--muted);font-size:15px;margin-top:2px}
+  .actions{display:flex;align-items:center;gap:14px;margin-top:18px}
+  .get{background:var(--blue);color:#fff;border:0;border-radius:999px;font-weight:700;font-size:15px;padding:6px 22px;cursor:pointer}
+  .iap{color:var(--muted);font-size:10px;line-height:1.2}
+
+  .facts{display:flex;border-top:.5px solid var(--line);border-bottom:.5px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .facts::-webkit-scrollbar{display:none}
+  .fact{flex:1 0 110px;text-align:center;padding:12px 8px;position:relative}
+  .fact+.fact:before{content:"";position:absolute;left:0;top:22%;height:56%;border-left:.5px solid var(--line)}
+  .fact .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .fact .v{font-size:20px;font-weight:700;color:#aeaeb2;margin:4px 0 2px}
+  .fact .s{font-size:12px;color:var(--muted)}
+
+  h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:28px 0 14px;display:flex;align-items:center;justify-content:space-between}
+  h2 .nav{display:flex;gap:8px}
+  h2 .nav button{width:32px;height:32px;border-radius:50%;border:0;background:var(--card);color:var(--text);font-size:16px;cursor:pointer}
+  h2 .nav button:disabled{opacity:.3;cursor:default}
+
+  .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .shots::-webkit-scrollbar{display:none}
+  .shots button{flex:none;scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in}
+  .shots img{display:block;height:min(560px,72vh);aspect-ratio:1290/2796;width:auto;border-radius:22px;border:.5px solid rgba(255,255,255,.12);background:#111}
+  .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:#3a3a3c;transition:background .2s}
+  .dots i.on{background:#aeaeb2}
+  .device{color:var(--muted);font-size:13px;margin-top:10px;display:flex;align-items:center;gap:6px}
+
+  .desc{border-top:.5px solid var(--line);margin-top:20px;padding-top:18px;font-size:15px;line-height:1.5;color:#d1d1d6}
+  .desc p+p{margin-top:12px}
+  .desc ul{margin:10px 0 0 18px}
+  .desc li{margin:4px 0}
+  .dev{color:var(--blue);font-size:15px;margin-top:16px}
+  .note{margin-top:36px;color:var(--muted);font-size:12px;text-align:center}
+
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:20}
+  .lb.open{display:flex}
+  .lb img{max-height:92vh;max-width:92vw;border-radius:24px}
+  .lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+  .lb .x{top:20px;right:20px}
+  .lb .p{left:20px;top:50%;transform:translateY(-50%)}
+  .lb .n{right:20px;top:50%;transform:translateY(-50%)}
+  .lb .c{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:var(--muted);font-size:13px}
+
+  @media (max-width:600px){
+    .icon{width:96px;height:96px;border-radius:22px}
+    .meta h1{font-size:21px}
+    .shots img{height:min(460px,64vh)}
+    h2 .nav{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar"><div class="in"><span class="back">&#8249; Apps</span><span class="mini"><img src="assets/icon.png" alt=""><strong>Stack Wealth</strong></span></div></div>
+
+<div class="wrap">
+  <header class="app" id="hdr">
+    <img class="icon" src="assets/icon.png" alt="Stack Wealth app icon">
+    <div class="meta">
+      <h1>Stack Wealth</h1>
+      <div class="sub">Invest smarter, with AI &amp; experts</div>
+      <div class="actions">
+        <button class="get" type="button">Get</button>
+        <span class="iap">In-App<br>Purchases</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="facts">
+    <div class="fact"><div class="k">Category</div><div class="v">&#8377;</div><div class="s">Finance</div></div>
+    <div class="fact"><div class="k">Age</div><div class="v">4+</div><div class="s">Years Old</div></div>
+    <div class="fact"><div class="k">Language</div><div class="v">EN</div><div class="s">English</div></div>
+    <div class="fact"><div class="k">Developer</div><div class="v">SW</div><div class="s">Stack Wealth</div></div>
+  </div>
+
+  <h2>Preview <span class="nav"><button type="button" id="prev" aria-label="Previous">&#8249;</button><button type="button" id="next" aria-label="Next">&#8250;</button></span></h2>
+  <div class="shots" id="shots"></div>
+  <div class="dots" id="dots"></div>
+  <div class="device">&#9707; iPhone</div>
+
+  <div class="desc">
+    <p>Stack Wealth helps you build and grow wealth with expert-curated stocks, a personalized portfolio and an AI wealth assistant.</p>
+    <ul>
+      <li>Expert curated stocks. Smarter investing.</li>
+      <li>Personalized portfolio to reach your goals</li>
+      <li>Explore trending stock themes</li>
+      <li>Wealth Score to better understand your wealth</li>
+      <li>Portfolio reviewed by SEBI registered experts</li>
+      <li>Your personal AI wealth assistant</li>
+      <li>Trusted by thousands of investors</li>
+    </ul>
+    <div class="dev">Stack Wealth</div>
+  </div>
+
+  <p class="note">Design preview of App Store screenshots. Not a live App Store listing.</p>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="x" type="button" aria-label="Close">&#10005;</button>
+  <button class="p" type="button" aria-label="Previous">&#8249;</button>
+  <img alt="">
+  <button class="n" type="button" aria-label="Next">&#8250;</button>
+  <div class="c"></div>
+</div>
+
+<script>
+  const titles=["Expert curated stocks","Personalized portfolio","Trending stock themes","Wealth Score","SEBI registered experts","AI wealth assistant","Trusted by investors"];
+  const shots=document.getElementById('shots'), dots=document.getElementById('dots');
+  titles.forEach((t,i)=>{
+    const b=document.createElement('button'); b.type='button';
+    b.innerHTML=`<img src="assets/screen-${i+1}.jpg" alt="Screenshot ${i+1}: ${t}" loading="${i<3?'eager':'lazy'}">`;
+    b.onclick=()=>openLb(i); shots.appendChild(b);
+    dots.appendChild(document.createElement('i'));
+  });
+  const items=[...shots.children], dotEls=[...dots.children];
+  const prev=document.getElementById('prev'), next=document.getElementById('next');
+  function current(){const x=shots.scrollLeft;let best=0,d=1e9;items.forEach((el,i)=>{const dd=Math.abs(el.offsetLeft-shots.offsetLeft-20-x);if(dd<d){d=dd;best=i}});return best}
+  function update(){const c=current();dotEls.forEach((d,i)=>d.classList.toggle('on',i===c));prev.disabled=shots.scrollLeft<4;next.disabled=shots.scrollLeft+shots.clientWidth>=shots.scrollWidth-4}
+  function go(dir){const w=items[0].getBoundingClientRect().width+12;shots.scrollBy({left:dir*w*Math.max(1,Math.floor(shots.clientWidth/w)),behavior:'smooth'})}
+  prev.onclick=()=>go(-1); next.onclick=()=>go(1);
+  shots.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});
+  // vertical wheel scrolls the row horizontally on desktop
+  shots.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&e.deltaY!==0){const max=shots.scrollWidth-shots.clientWidth;if((e.deltaY>0&&shots.scrollLeft<max)||(e.deltaY<0&&shots.scrollLeft>0)){e.preventDefault();shots.scrollLeft+=e.deltaY}}},{passive:false});
+  update(); window.addEventListener('resize',update);
+
+  const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), lbCap=lb.querySelector('.c'); let idx=0;
+  function show(i){idx=(i+titles.length)%titles.length;lbImg.src=`assets/screen-${idx+1}.jpg`;lbImg.alt=titles[idx];lbCap.textContent=`${idx+1} / ${titles.length} · ${titles[idx]}`}
+  function openLb(i){show(i);lb.classList.add('open')}
+  function closeLb(){lb.classList.remove('open')}
+  lb.querySelector('.x').onclick=closeLb; lb.querySelector('.p').onclick=()=>show(idx-1); lb.querySelector('.n').onclick=()=>show(idx+1);
+  lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+  let sx=null; lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  lb.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(idx+(dx<0?1:-1));sx=null});
+
+  const tb=document.getElementById('topbar'), hdr=document.getElementById('hdr');
+  new IntersectionObserver(([en])=>tb.classList.toggle('show',!en.isIntersecting),{rootMargin:'-50px 0px 0px 0px'}).observe(hdr);
+</script>
+</body>
+</html>
