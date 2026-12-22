@@ -132,11 +132,12 @@
 </div>
 
 <script>
+  const V='1797925745';
   const titles=["Expert curated stocks","Personalized portfolio","Trending stock themes","Wealth Score","SEBI registered experts","AI wealth assistant","Trusted by investors","Investor stories"];
   const shots=document.getElementById('shots'), dots=document.getElementById('dots');
   titles.forEach((t,i)=>{
     const b=document.createElement('button'); b.type='button';
-    b.innerHTML=`<img src="assets/screen-${i+1}.jpg" alt="Screenshot ${i+1}: ${t}" loading="${i<3?'eager':'lazy'}">`;
+    b.innerHTML=`<img src="assets/screen-${i+1}.jpg?v=${V}" alt="Screenshot ${i+1}: ${t}" loading="${i<3?'eager':'lazy'}">`;
     b.onclick=()=>openLb(i); shots.appendChild(b);
     dots.appendChild(document.createElement('i'));
   });
@@ -152,7 +153,7 @@
   update(); window.addEventListener('resize',update);
 
   const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), lbCap=lb.querySelector('.c'); let idx=0;
-  function show(i){idx=(i+titles.length)%titles.length;lbImg.src=`assets/screen-${idx+1}.jpg`;lbImg.alt=titles[idx];lbCap.textContent=`${idx+1} / ${titles.length} · ${titles[idx]}`}
+  function show(i){idx=(i+titles.length)%titles.length;lbImg.src=`assets/screen-${idx+1}.jpg?v=${V}`;lbImg.alt=titles[idx];lbCap.textContent=`${idx+1} / ${titles.length} · ${titles[idx]}`}
   function openLb(i){show(i);lb.classList.add('open')}
   function closeLb(){lb.classList.remove('open')}
   lb.querySelector('.x').onclick=closeLb; lb.querySelector('.p').onclick=()=>show(idx-1); lb.querySelector('.n').onclick=()=>show(idx+1);
